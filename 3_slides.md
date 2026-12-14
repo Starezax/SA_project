@@ -20,7 +20,7 @@ header-includes:
 - So who punishes? And who punishes those who don't punish?
 - Axelrod (1986) studied this with one of the first agent-based models of norms
 
-# The model I rebuilt
+# The model we rebuilt
 
 - 20 agents, two genes: boldness (defect if boldness > chance of being seen) and vengefulness (chance to punish a defector you see)
 - Defector +3, everybody else -1; punished defector -9, punisher -2
@@ -65,7 +65,7 @@ Metanorms: established 91% -> 49%, collapsed 0% -> 47% by 100,000 generations
 - Bigger temptation T = 10: the norm holds in 100% of runs
 - All four agree with Galán and Izquierdo (2005)
 
-# My extension: a separate gene for meta-punishing
+# Our extension: a separate gene for meta-punishing
 
 ![](figures/extension_shares.png){width=80%}
 

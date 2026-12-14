@@ -4,13 +4,17 @@ author: "Arsen Botsko, Ivan Zarytskyi, Solomia Hadiychuk"
 date: "System Analysis project"
 geometry: margin=2cm
 fontsize: 11pt
+header-includes:
+  - |
+    ```{=latex}
+    \usepackage{float}
+    \floatplacement{figure}{H}
+    ```
 ---
 
 # 1. Goal
 
-I rebuilt the two agent-based models of Axelrod's "An Evolutionary Approach to Norms" (1986), the Norms game and the Metanorms game, and checked whether my simulations give his results. Axelrod reported 5 runs of 100 generations for each game. A modern laptop can run thousands of runs for tens of thousands of generations, so I could also test whether his conclusions survive longer runs. Galán and Izquierdo (2005, JASSS 8(3) 2) did the same check with their own Java version, and I compare my results with theirs too. Finally I tried one change of my own: giving punishment and meta-punishment separate genes.
-
-Axelrod's paper was not available online, so the model details come from the description in Galán and Izquierdo, which quotes Axelrod's parameters and rules.
+We rebuilt the two agent-based models of Axelrod's "An Evolutionary Approach to Norms" (1986), the Norms game and the Metanorms game, and checked whether our simulations give his results. Axelrod reported 5 runs of 100 generations for each game. A modern laptop can run thousands of runs for tens of thousands of generations, so we could also test whether his conclusions survive longer runs. Galán and Izquierdo (2005, JASSS 8(3) 2) did the same check with their own Java version, and we compare our results with theirs too. Finally we tried one change of our own: giving punishment and meta-punishment separate genes.
 
 Files:
 
@@ -18,7 +22,7 @@ Files:
 - `Axelrod_norms_replication_Botsko.ipynb`: all experiments with outputs; figures in `figures/`, tables in `results/`
 - Seeds start at 52. The whole notebook runs in about 25 minutes on a laptop; most of that is the two 100,000-generation runs.
 
-# 2. How my model works
+# 2. How our model works
 
 ## 2.1 Agents and one round
 
@@ -32,13 +36,13 @@ Files:
 
 - 4 rounds make a generation. Payoffs start from zero each generation.
 - With mean m and standard deviation sd of the 20 payoffs: agents with payoff >= m + sd get 2 children, agents with payoff <= m - sd get 0, the rest get 1. When all payoffs are equal (sd = 0), everyone gets 2 children and half are removed at random, as Galán and Izquierdo do.
-- Axelrod does not say how the population returns to 20. Like Galán and Izquierdo, I remove random children if there are too many and copy random children if there are too few.
+- Axelrod does not say how the population returns to 20. Like Galán and Izquierdo, we remove random children if there are too many and copy random children if there are too few.
 - Each of the 6 bits of a child flips with probability 0.01.
 - States are classified as in Galán and Izquierdo. The norm has collapsed when average boldness >= 6/7 and average vengefulness <= 1/7. It is established when average boldness <= 2/7 and average vengefulness >= 5/7.
 
 ## 2.3 Implementation
 
-All arrays have the shape (runs, agents), so hundreds of independent runs are simulated together with numpy. "Who sees whom" is a random 20 x 20 table per run. For the meta step I only draw random numbers for the cases where someone saw a defection and did nothing, which keeps long runs fast. 100 runs of 10,000 generations take between 20 seconds and 2 minutes, depending on how many defections happen.
+All arrays have the shape (runs, agents), so hundreds of independent runs are simulated together with numpy. "Who sees whom" is a random 20 x 20 table per run. For the meta step we only draw random numbers for the cases where someone saw a defection and did nothing, which keeps long runs fast. 100 runs of 10,000 generations take between 20 seconds and 2 minutes, depending on how many defections happen.
 
 # 3. Results and comparison
 
@@ -46,7 +50,7 @@ All arrays have the shape (runs, agents), so hundreds of independent runs are si
 
 ![Norms game: the path of average boldness and vengefulness in 5 runs. Dots are the final states.](figures/norms_5runs.png){width=55%}
 
-The five runs end in different places. Two runs end with high vengefulness and almost no boldness (v = 0.52 and 0.59), two end with low vengefulness (0.05 and 0.11) and boldness growing, and one is in between. This matches Galán and Izquierdo's description of Axelrod's runs as showing "three completely different possible outcomes". In 1000 runs of 100 generations, only 15% have collapsed and 4% are established; 81% are somewhere in between. 100 generations are too few to tell where the model goes.
+The five runs end in different places. Two runs end with moderate vengefulness and almost no boldness (v = 0.52 and 0.59), two end with low vengefulness (0.05 and 0.11) and boldness growing, and one is in between. This matches Galán and Izquierdo's description of Axelrod's runs as showing "three completely different possible outcomes". Axelrod's five runs differ in one way: two of his ended with high boldness and almost no vengefulness, while none of ours had got that far by generation 100. With five runs this can be chance. In 1000 runs of 100 generations, only 15% have collapsed and 4% are established; 81% are somewhere in between. 100 generations are too few to tell where the model goes.
 
 ## 3.2 Norms game in the long run
 
@@ -74,7 +78,7 @@ All five runs reach low boldness (0.01 to 0.06) and high vengefulness (0.70 to 0
 | Established | 91% | 88% | 70% | 66% | 49% |
 | Collapsed | 0% | 8% | 20% | 29% | 47% |
 
-The norm holds for thousands of generations and then slowly breaks down. By 100,000 generations about half the runs have collapsed, and the share is still rising. This is the pattern Galán and Izquierdo report: "after 100 generations the norm is almost always established, [but] as time goes by the system approaches its limiting distribution, where the norm usually collapses". They ran 10 times longer than I could.
+The norm holds for thousands of generations and then slowly breaks down. By 100,000 generations about half the runs have collapsed, and the share is still rising. This is the pattern Galán and Izquierdo report: "after 100 generations the norm is almost always established, [but] as time goes by the system approaches its limiting distribution, where the norm usually collapses". They ran 10 times longer than we could.
 
 ![Where the runs spend their time after generation 1000. Darker means more time.](figures/time_spent.png){width=90%}
 
@@ -100,7 +104,7 @@ All four effects point the same way as in Galán and Izquierdo. The norm collaps
 
 In Axelrod's model one number, vengefulness, sets both the chance to punish a defector and the chance to punish a non-punisher. Galán and Izquierdo point out that the whole metanorm result depends on this link. They expect that without it the norm cannot last, because agents who follow the norm but never pay for enforcing it would do better.
 
-I tested this by giving every agent a third 3-bit gene, meta-vengefulness M, used only for meta-punishment and inherited and mutated like the other two.
+We tested this by giving every agent a third 3-bit gene, meta-vengefulness M, used only for meta-punishment and inherited and mutated like the other two.
 
 ![Extension: one gene (Axelrod) against separate genes.](figures/extension_shares.png){width=95%}
 
@@ -108,7 +112,7 @@ I tested this by giving every agent a third 3-bit gene, meta-vengefulness M, use
 
 With Axelrod's mutation rate the result is the opposite of the expectation. The norm stays established in about 75-80% of runs and never collapsed in 10,000 generations, while the one-gene model collapses in 5% of runs by then. Meta-vengefulness stays near 0.5, its random starting value, all the time.
 
-I checked that this is not a short-run effect. In 50 runs of 100,000 generations no run collapsed, and 66-80% were established at each check. Then I lowered the mutation rate to 0.001 (100 runs, 20,000 generations):
+We checked that this is not a short-run effect. In 50 runs of 100,000 generations no run collapsed, and 66-80% were established at each check. Then we lowered the mutation rate to 0.001 (100 runs, 20,000 generations):
 
 | Generation | 5000 | 10000 | 20000 |
 |---|---|---|---|
@@ -124,10 +128,10 @@ With a lower mutation rate nothing holds M up. It drifts toward zero and the nor
 
 # 5. Conclusions about the replication
 
-I got the same results as Axelrod for the experiments he ran. In the Norms game, 5 runs of 100 generations give different outcomes and the long run ends in collapse. In the Metanorms game, the norm is established in all 5 short runs (4 inside the strict box, one just at its edge) and in 89% of 1000 short runs.
+We got the same results as Axelrod for the experiments he ran. In the Norms game, 5 runs of 100 generations give different outcomes and the long run ends in collapse. In the Metanorms game, the norm is established in all 5 short runs (4 inside the strict box, one just at its edge) and in 89% of 1000 short runs.
 
-His conclusion about metanorms does not hold in the long run. Here my results agree with the later replication by Galán and Izquierdo. With Axelrod's own parameters the share of collapsed runs grows steadily, to about half of the runs at 100,000 generations. Their four sensitivity tests (mutation rate, meta-payoffs, temptation, selection rule) all give the same direction of change in my model.
+His conclusion about metanorms does not hold in the long run. Here our results agree with the later replication by Galán and Izquierdo. With Axelrod's own parameters the share of collapsed runs grows steadily, to about half of the runs at 100,000 generations. Their four sensitivity tests (mutation rate, meta-payoffs, temptation, selection rule) all give the same direction of change in our model.
 
-The main lesson is about method: 5 runs of 100 generations showed only the start of the process. From my extension, keeping punishment and meta-punishment apart makes the norm more stable over 100,000 generations, but only through random drift. No force in the model rewards meta-punishers, so the result depends on the mutation rate, much like Axelrod's original result.
+The main lesson is about method: 5 runs of 100 generations showed only the start of the process. From our extension, keeping punishment and meta-punishment apart makes the norm more stable over 100,000 generations, but only through random drift. No force in the model rewards meta-punishers, so the result depends on the mutation rate, much like Axelrod's original result.
 
-Some things were hard to replicate. I could not get Axelrod's paper itself, so I relied on the description by Galán and Izquierdo. They note two points Axelrod leaves open, how the population returns to 20 and what happens when all payoffs are equal, and I followed their choices. That makes close agreement with their numbers easier; other choices could change the long-run results.
+Some things were hard to replicate. Galán and Izquierdo note two points Axelrod leaves open, how the population returns to 20 and what happens when all payoffs are equal, and we followed their choices. That makes close agreement with their numbers easier; other choices could change the long-run results.
