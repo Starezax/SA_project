@@ -67,7 +67,9 @@ def mutate(G, rng, mut):
 
 
 def simulate(runs=5, gens=100, meta=False, seed=0, select_how="axelrod", sep_meta=False, record_every=1, **params):
-    """Returns dict with mean boldness and vengefulness per recorded generation, shape (records, runs)."""
+    """Returns dict with mean boldness and vengefulness per recorded generation, shape (records, runs).
+    Generations are recorded every `record_every` steps, plus densely at the start (every generation up to 100,
+    then every 10 until record_every), so plots show the early dynamics instead of a straight line from 0."""
     p = dict(AXELROD, **params)
     rng = np.random.default_rng(seed)
     n = p["n"]
@@ -75,7 +77,7 @@ def simulate(runs=5, gens=100, meta=False, seed=0, select_how="axelrod", sep_met
     Mg = rng.integers(0, 8, (runs, n)) if sep_meta else None
     rec = {"gen": [], "B": [], "V": [], "M": []}
     for g in range(gens + 1):
-        if g % record_every == 0:
+        if g % record_every == 0 or g <= 100 or (g < record_every and g % 10 == 0):
             rec["gen"].append(g)
             rec["B"].append(Bg.mean(1) / 7)
             rec["V"].append(Vg.mean(1) / 7)
