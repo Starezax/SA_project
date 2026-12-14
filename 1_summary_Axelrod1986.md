@@ -1,6 +1,7 @@
 ---
 title: "Summary: Axelrod (1986), An Evolutionary Approach to Norms"
-author: "Pavlo Botsko, System Analysis project"
+author: "Arsen Botsko, Ivan Zarytskyi, Solomiia Hadiychuk"
+date: "System Analysis project"
 geometry: margin=2cm
 fontsize: 11pt
 ---

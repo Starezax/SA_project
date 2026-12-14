@@ -1,5 +1,7 @@
 # Axelrod (1986) norms and metanorms: replication project
 
+Authors: Arsen Botsko, Ivan Zarytskyi, Solomiia Hadiychuk
+
 Paper: R. Axelrod, "An Evolutionary Approach to Norms", American Political Science Review 80(4), 1986, 1095-1111.
 Compared with: J. M. Galán and L. R. Izquierdo, "Appearances Can Be Deceiving", JASSS 8(3) 2, 2005.
 
