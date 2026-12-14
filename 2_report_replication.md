@@ -1,6 +1,6 @@
 ---
 title: "Replicating Axelrod (1986): the Norms and Metanorms games"
-author: "Arsen Botsko, Ivan Zarytskyi, Solomiia Hadiychuk"
+author: "Arsen Botsko, Ivan Zarytskyi, Solomia Hadiychuk"
 date: "System Analysis project"
 geometry: margin=2cm
 fontsize: 11pt

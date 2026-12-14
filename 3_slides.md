@@ -1,6 +1,6 @@
 ---
 title: "Replicating Axelrod (1986): An Evolutionary Approach to Norms"
-author: "Arsen Botsko, Ivan Zarytskyi, Solomiia Hadiychuk"
+author: "Arsen Botsko, Ivan Zarytskyi, Solomia Hadiychuk"
 date: "System Analysis project"
 theme: "default"
 aspectratio: 169
