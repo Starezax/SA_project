@@ -1,5 +1,5 @@
 ---
-title: "Відтворення Axelrod (1986): еволюційний підхід до норм"
+title: "Відтворення Axelrod (1986): An Evolutionary Approach to Norms"
 author: "Arsen Botsko, Ivan Zarytskyi, Solomia Hadiychuk"
 date: "Проєкт з системного аналізу"
 lang: uk
